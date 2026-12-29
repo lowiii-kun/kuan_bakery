@@ -1,0 +1,1 @@
+{"name":"bakery","private":true,"workspaces":["apps/*"],"scripts":{"dev":"npm run dev -w apps/owner","build":"npm run build -w apps/owner","create-owner":"node --env-file=apps/owner/.env.local scripts/create-owner.mjs","test":"node --test tests/access.test.mjs"}}
