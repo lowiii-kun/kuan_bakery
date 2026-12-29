@@ -1,3 +1,4 @@
+import I from "@/components/Icon";
 import { notFound } from "next/navigation";
 import { requireOwner } from "@/lib/auth";
 import { db } from "@/lib/supabase";
@@ -28,17 +29,17 @@ export default async function Order({ params, searchParams }: { params: Promise<
       <p>{o.payment_method === "gcash" ? `GCash ref ${o.gcash_ref}` : "Cash"}. Payment {o.payment_status}. {proof && <a href={proof} target="_blank" rel="noreferrer">View screenshot</a>}</p>
       <p className="noprint">Order email: {o.email_status ?? "not sent"}</p>
       <div className="noprint">
-        {open && <form action={updateOrder}>{hidden}<input type="hidden" name="to" value="completed" /><button>Complete</button></form>}
+        {open && <form action={updateOrder}>{hidden}<input type="hidden" name="to" value="completed" /><button><I n="check" />Complete</button></form>}
         {open && <details><summary>Cancel</summary>
-          <form action={updateOrder}>{hidden}<input type="hidden" name="to" value="cancelled" /><label>Reason (optional, for your records)<input name="reason" /></label><button>Yes, cancel this order</button></form>
+          <form action={updateOrder}>{hidden}<input type="hidden" name="to" value="cancelled" /><label>Reason (optional, for your records)<input name="reason" /></label><button><I n="x" />Yes, cancel this order</button></form>
         </details>}
         <form action={updateOrder} className="row">{hidden}
-          <button className="quiet" name="pay" value="paid">Mark paid</button>
-          {o.payment_method === "gcash" && <><button className="quiet" name="pay" value="unpaid">Mark unpaid</button><button className="quiet" name="pay" value="refunded">Mark refunded</button></>}
+          <button className="quiet" name="pay" value="paid"><I n="check" />Mark paid</button>
+          {o.payment_method === "gcash" && <><button className="quiet" name="pay" value="unpaid"><I n="back" />Mark unpaid</button><button className="quiet" name="pay" value="refunded"><I n="cash" />Mark refunded</button></>}
         </form>
-        <form action={updateOrder}>{hidden}<label>Private note<input name="note" defaultValue={o.owner_note ?? ""} /></label><button className="quiet">Save note</button></form>
+        <form action={updateOrder}>{hidden}<label>Private note<input name="note" defaultValue={o.owner_note ?? ""} /></label><button className="quiet"><I n="check" />Save note</button></form>
       </div>
-      <form action={resend} className="noprint">{hidden}<button className="quiet">Resend receipt email</button></form>
+      <form action={resend} className="noprint">{hidden}<button className="quiet"><I n="mail" />Resend receipt email</button></form>
       <Print />
     </main>
   );

@@ -1,4 +1,5 @@
 "use client";
+import I from "@/components/Icon";
 import { useActionState, useState } from "react";
 import { login } from "./actions";
 
@@ -19,7 +20,7 @@ export default function Login() {
           </span>
         </label>
         {error && <p role="alert">{error}</p>}
-        <button disabled={busy}>{busy ? "Signing in" : "Sign in"}</button>
+        <button disabled={busy}><I n="arrow" />{busy ? "Signing in" : "Sign in"}</button>
       </form>
     </main>
   );

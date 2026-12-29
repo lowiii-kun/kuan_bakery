@@ -1,3 +1,4 @@
+import I from "@/components/Icon";
 import { requireOwner } from "@/lib/auth";
 import { db } from "@/lib/supabase";
 import { peso, today } from "@/lib/util";
@@ -21,7 +22,7 @@ export default async function Home() {
       {bake.size ? [...bake].map(([n, q]) => <h2 key={n}><span>{n}</span><i /><span>{q}</span></h2>) : <p>No open orders.</p>}
       <p><a href="/orders?status=new">Pending orders: {fresh.count}</a></p>
       <p>Completed sales, last 7 days: {peso(sales.data.reduce((n, o) => n + o.total_centavos, 0))}</p>
-      <form action={logout}><button className="quiet">Log out</button></form>
+      <form action={logout}><button className="quiet"><I n="out" />Log out</button></form>
     </main>
   );
 }

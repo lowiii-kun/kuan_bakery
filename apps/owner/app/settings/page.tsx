@@ -1,3 +1,4 @@
+import I from "@/components/Icon";
 import { requireOwner } from "@/lib/auth";
 import { db } from "@/lib/supabase";
 import { GROUPS } from "@/lib/settings";
@@ -29,21 +30,21 @@ export default async function Settings({ searchParams }: { searchParams: Promise
             {title === "Payment" && <>{image("qr", "GCash QR code", d.gcashQr)}{check("cashOn", "Accept cash", d.cashOn !== false)}</>}
           </div>
         ))}
-        <button>Save settings</button>
+        <button><I n="check" />Save settings</button>
       </form>
-      <form action={testEmail}><button className="quiet">Send test email (save first)</button></form>
+      <form action={testEmail}><button className="quiet"><I n="mail" />Send test email (save first)</button></form>
       <h2>Owner sign in</h2>
       <form action={changeEmail}>
         <label>New sign-in email<input type="email" name="email" defaultValue={user.email} required /></label>
         <label>Current password<input type="password" name="current" autoComplete="current-password" required /></label>
-        <button>Change email</button>
+        <button><I n="mail" />Change email</button>
       </form>
       <form action={changePassword}>
         <label>Current password<input type="password" name="current" autoComplete="current-password" required /></label>
         <label>New password (12 or more characters)<input type="password" name="next" autoComplete="new-password" minLength={12} required /></label>
-        <button>Change password</button>
+        <button><I n="check" />Change password</button>
       </form>
-      <form action={logout}><button className="quiet">Log out</button></form>
+      <form action={logout}><button className="quiet"><I n="out" />Log out</button></form>
     </main>
   );
 }

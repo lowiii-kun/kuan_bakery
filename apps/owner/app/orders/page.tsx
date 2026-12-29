@@ -1,3 +1,4 @@
+import I from "@/components/Icon";
 import Link from "next/link";
 import { requireOwner } from "@/lib/auth";
 import { db } from "@/lib/supabase";
@@ -20,7 +21,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
       <Nav msg={msg} />
       <h1>Orders</h1>
       <p className="row"><Link href="/orders">All</Link>{Object.entries(LABEL).map(([k, v]) => <Link key={k} href={`/orders?status=${k}`}>{v}</Link>)}</p>
-      <form className="row"><input name="q" defaultValue={q} placeholder="Code, name or mobile" aria-label="Search orders" /><input type="hidden" name="status" value={status} /><select name="way" defaultValue={way} aria-label="Pick-up or delivery"><option value="">Pick-up and delivery</option><option value="pickup">Pick-up</option><option value="delivery">Delivery</option></select><select name="pay" defaultValue={pay} aria-label="Payment method"><option value="">All payments</option><option value="cash">Cash</option><option value="gcash">GCash</option></select><button className="quiet">Search</button> <a href="/orders/export">Export all to CSV</a></form>
+      <form className="row"><input name="q" defaultValue={q} placeholder="Code, name or mobile" aria-label="Search orders" /><input type="hidden" name="status" value={status} /><select name="way" defaultValue={way} aria-label="Pick-up or delivery"><option value="">Pick-up and delivery</option><option value="pickup">Pick-up</option><option value="delivery">Delivery</option></select><select name="pay" defaultValue={pay} aria-label="Payment method"><option value="">All payments</option><option value="cash">Cash</option><option value="gcash">GCash</option></select><button className="quiet"><I n="search" />Search</button> <a href="/orders/export"><I n="down" />Export all to CSV</a></form>
       {error ? <p role="alert">Could not load orders.</p> : !data.length ? <p>No orders here.</p> : data.map((o) => (
         <Link key={o.id} href={`/orders/${o.id}`} className="card">
           <h2><span>{o.customer_name}</span><i /><span>{peso(o.total_centavos)}</span></h2>
